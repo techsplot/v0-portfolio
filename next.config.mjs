@@ -1,14 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    unoptimized: true,
-  },
- 
-  eslint: {
-    ignoreDuringBuilds: true,
+  poweredByHeader: false,
+  // Addresses from the old site keep working.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/", permanent: false },
+      { source: "/case-studies", destination: "/writing", permanent: false },
+      { source: "/use-cases", destination: "/work", permanent: false },
+    ]
   },
 }
 
