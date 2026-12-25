@@ -1,5 +1,5 @@
 export const site = {
-  url: "https://v0-ayomideolofinsawe.vercel.app",
+  url: process.env.SITE_URL ?? "https://v0-ayomideolofinsawe.vercel.app",
   name: "Ayomide Olofinsawe",
   handle: "techsplot",
   email: "ayomideb007@gmail.com",

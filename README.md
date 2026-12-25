@@ -36,6 +36,15 @@ pnpm test
 
 The tests check 8 screen widths, accessibility, the menu, the search and the old page addresses.
 
+## Where it is published
+
+A push to `main` publishes the site in 2 places:
+
+- Vercel: https://v0-ayomideolofinsawe.vercel.app
+- GitHub Pages: https://techsplot.github.io/v0-portfolio/ (some networks cannot reach Vercel)
+
+The GitHub Pages copy comes from `.github/workflows/pages.yml`. In the repository settings, the Pages source must be "GitHub Actions". The old addresses below only work on Vercel.
+
 ## Pages
 
 - `/` is the home page.

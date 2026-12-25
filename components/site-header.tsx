@@ -6,7 +6,7 @@ import { site } from "@/data/site"
 
 export function SiteHeader() {
   const path = usePathname()
-  const onWork = path === "/work" || path === "/writing"
+  const onWork = /^\/(work|writing)\/?$/.test(path)
 
   return (
     <header className="wrap site-header">
