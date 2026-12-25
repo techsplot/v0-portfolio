@@ -1,36 +1,41 @@
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils"
-import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import localFont from "next/font/local"
+import type { ReactNode } from "react"
+import { SiteHeader } from "@/components/site-header"
+import { site } from "@/data/site"
 import "./globals.css"
-import type React from "react"
 
-const inter = Inter({ subsets: ["latin"] })
+const onest = localFont({
+  src: "./fonts/onest-latin.woff2",
+  weight: "100 900",
+  display: "swap",
+})
+
+const title = `${site.name}, software engineer and technical writer`
 
 export const metadata: Metadata = {
-  title: "Olofinsawe Ayomide - Technical Writer & Software Engineer",
-  description:
-    "Professional writing portfolio showcasing technical documentation, backend systems, DevOps, and cloud infrastructure writing from a software engineer's perspective.",
-  openGraph: {
-    title: "Olofinsawe Ayomide - Technical Writer & Software Engineer",
-    description:
-      "Technical writing and software engineering expertise in DevOps, backend systems, and cloud infrastructure.",
-    type: "website",
-  },
-    generator: 'v0.app'
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s | ${site.name}` },
+  description: site.description,
+  openGraph: { title, description: site.description, type: "website", siteName: site.name },
+  twitter: { card: "summary", title, description: site.description },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = { themeColor: "#0b0c12", colorScheme: "dark" }
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={cn("min-h-screen bg-background font-sans antialiased", inter.className)}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          {children}
-        </ThemeProvider>
+    <html lang="en" className={onest.className}>
+      <body>
+        <a className="skip" href="#main">
+          Skip to main content
+        </a>
+        <div className="page">
+          <SiteHeader />
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+        </div>
       </body>
     </html>
   )

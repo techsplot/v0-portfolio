@@ -1,30 +1,46 @@
-# Portfolio
+# Ayomide Olofinsawe, portfolio
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+The portfolio site of a software engineer and technical writer. Built with Next.js, React and TypeScript.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/blessingoduns-4222s-projects/v0-portfolio)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/aGGHrxZLtkJ)
+## Run it
 
-## Overview
+You need Node.js 20 or newer, and pnpm.
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+```bash
+pnpm install
+pnpm dev
+```
 
-## Deployment
+Open http://localhost:3000.
 
-Your project is live at:
+## Change the content
 
-**[https://vercel.com/blessingoduns-4222s-projects/v0-portfolio](https://vercel.com/blessingoduns-4222s-projects/v0-portfolio)**
+All the text that changes often is in the `data` folder.
 
-## Build your app
+| File | What it holds |
+|---|---|
+| `data/projects.ts` | All projects, and the 3 on the home page |
+| `data/articles.ts` | All articles, and the 3 on the home page |
+| `data/skills.ts` | Skills, and where each one was used |
+| `data/site.ts` | Email, links and the site address |
 
-Continue building your app on:
+The counts on the page update by themselves.
 
-**[https://v0.app/chat/aGGHrxZLtkJ](https://v0.app/chat/aGGHrxZLtkJ)**
+## Test it
 
-## How It Works
+```bash
+npx playwright install chromium
+pnpm build
+pnpm test
+```
 
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+The tests check 8 screen widths, accessibility, the menu, the search and the old page addresses.
+
+## Pages
+
+- `/` is the home page.
+- `/work` lists all projects.
+- `/writing` lists all articles.
+- `/about`, `/case-studies` and `/use-cases` from the old site go to the new pages.
+
+The font is Onest. Its license is in `app/fonts/LICENSE.txt`.
